@@ -1,0 +1,52 @@
+# 测试机（搬瓦工 KVM，AlmaLinux 9）上从登录到建站每一步的命令和输出。2026 年实测。
+# 以 $ 开头的是命令，下面是输出。
+
+## 01-system
+$ grep -E "^(NAME|VERSION)=" /etc/os-release; nproc; free -h | head -2; df -h / | tail -1
+NAME="AlmaLinux"
+VERSION="9.7 (Moss Jungle Cat)"
+2
+               total        used        free      shared  buff/cache   available
+Mem:           1.0Gi       244Mi       702Mi       7.0Mi       215Mi       775Mi
+/dev/sda2        19G  1.3G   17G   8% /
+
+## 02-bbr
+$ sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc
+net.ipv4.tcp_congestion_control = bbr
+net.core.default_qdisc = fq
+
+## 03-time
+$ timedatectl | grep -E "Time zone|synchronized"
+                Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+
+## 04-install
+$ dnf -y -q install nginx >/dev/null 2>&1; rpm -q nginx
+nginx-1.20.1-32.el9_9.2.alma.2.x86_64
+
+## 05-start
+$ systemctl enable --now nginx 2>&1 | tail -1; systemctl is-active nginx
+Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /usr/lib/systemd/system/nginx.service.
+active
+
+## 07-test
+$ nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+## 08-curl
+$ curl -s -i -H "Host: example.com" http://127.0.0.1/ | sed -n "1p;/^Content-Type/p;\$p"
+HTTP/1.1 200 OK
+Content-Type: text/html
+<h1>我的第一个网站</h1>
+
+## 09-fw-before
+$ firewall-cmd --state; firewall-cmd --list-services
+running
+cockpit dhcpv6-client ssh
+
+## 10-fw-open
+$ firewall-cmd --add-service=http; firewall-cmd --add-service=https; firewall-cmd --list-services
+success
+success
+cockpit dhcpv6-client http https ssh

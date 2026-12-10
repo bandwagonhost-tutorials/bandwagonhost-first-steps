@@ -1,0 +1,16 @@
+# check.sh 在测试机（搬瓦工 KVM，AlmaLinux 9）上的输出。SSH 端口已隐去。
+$ bash check.sh
+系统        AlmaLinux 9.7
+CPU         2 核
+内存        1.0Gi 总共，728Mi 可用
+硬盘        19G 总共，已用 8%
+BBR 加速    bbr
+时区        UTC (UTC, +0000)
+防火墙      firewalld 运行中，放行的服务：cockpit dhcpv6-client ssh
+在监听的端口  （SSH 端口）
+网站服务    还没装
+----
+BBR 已经开了，不用再装。
+时区是 UTC，日志时间比北京时间慢 8 小时。想改：timedatectl set-timezone Asia/Shanghai
+防火墙没有放行 http。建站前执行：firewall-cmd --permanent --add-service=http --add-service=https && firewall-cmd --reload
+还没有网站服务。照 README 第 4 步装 nginx，三条命令。
