@@ -137,18 +137,21 @@ cockpit dhcpv6-client http https ssh
 
 ## 在售套餐
 
+> [!TIP]
+> **拿不准就选线路优先的 40G CN2 GIA-E：CN2 GIA 线路，晚高峰也稳，多个机房能免费换。** 价格优先选 40G KVM PROMO（年付 $99.99）；配置优先选 80G KVM PROMO（4 GB 内存，月付 $19.99）。
+
 <!-- 推荐套餐三张卡：由 businesses/bwg/github/cards.py 生成，改内容改 cards.json -->
 <table>
 <thead>
-<tr><th width="400" align="center">只是练手、学 Linux</th><th width="400" align="center">建站给大陆访客看 · 推荐</th><th width="400" align="center">想按月付，先用一个月</th></tr>
+<tr><th width="400" align="center">价格优先</th><th width="400" align="center">⭐ 线路优先 · 推荐</th><th width="400" align="center">配置优先</th></tr>
 </thead>
 <tbody>
 <tr><td align="center">40G KVM PROMO</td><td align="center"><b>40G CN2 GIA-E</b></td><td align="center">80G KVM PROMO</td></tr>
 <tr><td align="center">$52.99&nbsp;/&nbsp;半年</td><td align="center"><b>$89.99&nbsp;/&nbsp;季</b></td><td align="center">$19.99&nbsp;/&nbsp;月</td></tr>
-<tr><td align="center">2 GB 内存 · 40 GB 硬盘</td><td align="center">2 GB 内存 · 40 GB 硬盘</td><td align="center">4 GB 内存 · 80 GB 硬盘</td></tr>
-<tr><td align="center">普通线路</td><td align="center">CN2 GIA 线路，晚上也稳</td><td align="center">普通线路</td></tr>
-<tr><td align="center">折合每月不到 9 美元</td><td align="center">多个机房可免费换</td><td align="center">不想用了不续就行</td></tr>
-<tr><td align="center"><a href="https://www.bwg-cn88.com/24.html?f=gh-tut">查看购买页</a></td><td align="center"><a href="https://www.bwg-cn88.com/9.html?f=gh-tut">查看购买页</a></td><td align="center"><a href="https://www.bwg-cn88.com/25.html?f=gh-tut">查看购买页</a></td></tr>
+<tr><td align="center">2 GB 内存 · 40 GB 硬盘</td><td align="center"><b>2 GB 内存 · 40 GB 硬盘</b></td><td align="center">4 GB 内存 · 80 GB 硬盘</td></tr>
+<tr><td align="center">普通线路 · 2 TB/月</td><td align="center"><b>CN2 GIA 线路 · 2000 GB/月</b></td><td align="center">普通线路 · 3 TB/月</td></tr>
+<tr><td align="center">年付 $99.99，月均 8.3 美元</td><td align="center"><b>晚高峰也稳，可免费换机房</b></td><td align="center">月付 $19.99，不续即停</td></tr>
+<tr><td align="center"><a href="https://www.bwg-cn88.com/24.html?f=gh-tut">查看购买页</a></td><td align="center"><b><a href="https://www.bwg-cn88.com/9.html?f=gh-tut">👉 查看购买页</a></b></td><td align="center"><a href="https://www.bwg-cn88.com/25.html?f=gh-tut">查看购买页</a></td></tr>
 </tbody>
 </table>
 
